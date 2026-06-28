@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+*.egg-info/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Project artefacts (regenerable)
+*.faiss
+*.npy
+database/*.db
+embeddings/*.pkl
+embeddings/*.csv
+vector_db/*.pkl
+
+# Secrets
+.env
+
+# Logs
+*.log
+logs/
+
+# Model cache (HuggingFace)
+models/
+.cache/
+
+# Build / dist
+build/
+dist/
+*.egg
+
+# Docker
+docker-data/
+
+# Backups
+*.bak

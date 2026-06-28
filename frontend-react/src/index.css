@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-nflx-bg text-nflx-text;
+    font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.18); }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-nflx-panel/80 backdrop-blur-xl border border-white/5 rounded-2xl
+           shadow-xl shadow-black/40;
+  }
+  .btn-primary {
+    @apply bg-gradient-to-br from-nflx-accent to-[#b20710]
+           text-white font-semibold px-4 py-2.5 rounded-xl
+           hover:brightness-110 active:scale-[0.97] transition
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-secondary {
+    @apply bg-nflx-panel border border-white/10 text-nflx-text font-medium
+           px-4 py-2.5 rounded-xl hover:bg-nflx-panel2 hover:border-white/20
+           transition;
+  }
+  .input-field {
+    @apply bg-nflx-panel border border-white/10 rounded-xl px-4 py-3
+           text-nflx-text placeholder-white/30 outline-none
+           focus:border-nflx-accent focus:ring-2 focus:ring-nflx-accent/30
+           transition w-full;
+  }
+  .badge {
+    @apply bg-nflx-panel2 text-nflx-muted text-xs px-2 py-0.5 rounded
+           border border-white/5;
+  }
+  .source-card {
+    @apply glass-card p-3 hover:border-nflx-accent transition cursor-pointer;
+  }
+  .skeleton {
+    @apply bg-gradient-to-r from-nflx-panel via-nflx-panel2 to-nflx-panel
+           bg-[length:200%_100%] animate-shimmer rounded;
+  }
+}
+
+.stream-cursor {
+  display: inline-block;
+  width: 8px; height: 1em;
+  background: #ff3d47;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  animation: cursorBlink 0.9s steps(2) infinite;
+}
+@keyframes cursorBlink { 50% { opacity: 0; } }
